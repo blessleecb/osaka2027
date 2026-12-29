@@ -917,6 +917,74 @@
     }
     .text-link:hover { text-decoration: underline; }
 
+    .leg-connector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 2px 0 2px 24px;
+      position: relative;
+      margin: -3px 0;
+    }
+    .leg-connector::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: -6px;
+      bottom: -6px;
+      border-left: 2px dashed #D8CBB8;
+      pointer-events: none;
+    }
+    .leg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--navy-soft);
+      max-width: 100%;
+    }
+    .leg-pill.walk {
+      background: #EDF5F1;
+      border-color: #C8E0D6;
+      color: #2B6251;
+    }
+    .leg-pill.transit {
+      background: #EBF4FA;
+      border-color: #C5DDEE;
+      color: #2B5C82;
+    }
+    .leg-pill.bus {
+      background: #FCF3E4;
+      border-color: #EDD5AB;
+      color: #8A5A12;
+    }
+    .leg-pill .leg-time {
+      font-weight: 800;
+      white-space: nowrap;
+      padding-left: 5px;
+      border-left: 1px solid currentColor;
+      opacity: 0.9;
+    }
+    .travel-summary-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-warm);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
     .empty-state {
       text-align: center;
       padding: 32px 16px;
@@ -1285,6 +1353,7 @@
         <div>
           <h3 id="itinHeading">Day 1 일정 (7곳)</h3>
           <p id="itinSub">카드를 드래그하거나 ▲/▼ 버튼으로 순서를 바꾸면 지도 번호와 동선이 즉시 바뀝니다.</p>
+          <div id="travelSummaryBadge" class="travel-summary-badge" hidden></div>
         </div>
         <button id="btnAddStop" class="btn btn-coral btn-sm" type="button">＋ 장소 추가</button>
       </div>
@@ -1497,7 +1566,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'osaka_2027_lee_family_planner_v5';
+    const STORAGE_KEY = 'osaka_2027_lee_family_planner_v6';
 
     // Map images are mounted directly as <img> elements inside #mapStage for instant parsing & zero JS bloat.
 
@@ -1992,6 +2061,73 @@
       }
     ];
 
+    const TRANSFER_LEGS = {
+      // Day 1 (1/27 수, 난바·신사이바시)
+      'd1-kix->d1-hotel': { mode: 'bus', icon: '🚌', text: '공항 리무진버스 (도톤플라자 하차 후 도보 약 5분)', mins: 65, timeLabel: '약 65분' },
+      'd1-hotel->d1-kuromon': { mode: 'walk', icon: '🚶', text: '도보', mins: 5, timeLabel: '약 5분' },
+      'd1-kuromon->d1-parco': { mode: 'walk', icon: '🚶', text: '도보 (또는 니혼바시/난바역→신사이바시역 지하철 1정거장 약 10분)', mins: 15, timeLabel: '약 15분' },
+      'd1-parco->d1-pokemon-dx': { mode: 'walk', icon: '🚶', text: '도보 (바로 옆 건물)', mins: 2, timeLabel: '약 2분' },
+      'd1-pokemon-dx->d1-glico': { mode: 'walk', icon: '🚶', text: '도보', mins: 8, timeLabel: '약 8분' },
+      'd1-glico->d1-hotel-return': { mode: 'walk', icon: '🚶', text: '도보', mins: 6, timeLabel: '약 6분' },
+
+      // Day 2 (1/28 목, 우메다)
+      'd2-hotel-start->d2-nakazaki': { mode: 'transit', icon: '🚆', text: '도보 난바역 → 지하철(미도스지선 우메다/다니마치선 나카자키초)', mins: 30, timeLabel: '약 30분' },
+      'd2-nakazaki->d2-kiddyland': { mode: 'walk', icon: '🚶', text: '도보', mins: 10, timeLabel: '약 10분' },
+      'd2-kiddyland->d2-hepfive': { mode: 'walk', icon: '🚶', text: '도보', mins: 5, timeLabel: '약 5분' },
+      'd2-hepfive->d2-magical-chiikawa': { mode: 'walk', icon: '🚶', text: '도보 (같은 건물 B1F)', mins: 1, timeLabel: '약 1분' },
+      'd2-magical-chiikawa->d2-pokemon': { mode: 'walk', icon: '🚶', text: '도보', mins: 8, timeLabel: '약 8분' },
+      'd2-pokemon->d2-sky': { mode: 'walk', icon: '🚶', text: '도보', mins: 12, timeLabel: '약 12분' },
+      'd2-sky->d2-kitte': { mode: 'walk', icon: '🚶', text: '도보', mins: 10, timeLabel: '약 10분' },
+      'd2-kitte->d2-hotel-return': { mode: 'transit', icon: '🚆', text: '지하철 미도스지선(우메다역→난바역) + 도보', mins: 25, timeLabel: '약 25분' },
+
+      // Day 3 (1/29 금, 교토 당일치기 · 게이한선 환승 1회)
+      'd3-hotel-start->d3-fushimi': { mode: 'transit', icon: '🚆', text: '지하철 미도스지선(난바→요도야바시) 환승 → 게이한 본선(후시미이나리역)', mins: 70, timeLabel: '약 70분' },
+      'd3-fushimi->d3-mogumogu': { mode: 'walk', icon: '🚶', text: '도보 (참도 앞)', mins: 3, timeLabel: '약 3분' },
+      'd3-mogumogu->d3-kiyomizu': { mode: 'transit', icon: '🚆', text: '게이한 본선(후시미이나리역→기요미즈고조역) + 도보', mins: 35, timeLabel: '약 35분' },
+      'd3-kiyomizu->d3-kawaramachi': { mode: 'walk', icon: '🚶', text: '도보 (산넨자카·기온 경유, 버스 약 20분)', mins: 25, timeLabel: '약 25분' },
+      'd3-kawaramachi->d3-hotel-return': { mode: 'transit', icon: '🚆', text: '도보 기온시조역 → 게이한 본선(요도야바시) → 미도스지선(난바) + 도보', mins: 75, timeLabel: '약 75분' },
+
+      // Day 4 (1/30 토, 체크아웃·귀국)
+      'd4-hotel->d4-bus': { mode: 'walk', icon: '🚶', text: '도보', mins: 5, timeLabel: '약 5분' },
+      'd4-bus->d4-kix': { mode: 'bus', icon: '🚌', text: '공항 리무진버스 (토요일 혼잡 대비 30~60분 여유 대기 · 대안 난카이 난바역 라피트 약 38분)', mins: 60, timeLabel: '약 60분' }
+    };
+
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      const toRad = (v) => (v * Math.PI) / 180;
+      const R = 6371;
+      const dLat = toRad(lat2 - lat1);
+      const dLng = toRad(lng2 - lng1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function getTransferLeg(fromStop, toStop) {
+      const key = `${fromStop.id}->${toStop.id}`;
+      if (TRANSFER_LEGS[key]) return TRANSFER_LEGS[key];
+      const hasCoords = Number.isFinite(Number(fromStop.lat)) && Number.isFinite(Number(fromStop.lng))
+        && Number.isFinite(Number(toStop.lat)) && Number.isFinite(Number(toStop.lng));
+      if (!hasCoords) {
+        return { mode: 'transit', icon: '🚆', text: '이동 (경로 확인)', mins: 15, timeLabel: '약 15분' };
+      }
+      const km = haversineKm(Number(fromStop.lat), Number(fromStop.lng), Number(toStop.lat), Number(toStop.lng));
+      if (km <= 0.08) {
+        return { mode: 'walk', icon: '🚶', text: '도보 (인접 건물)', mins: 2, timeLabel: '약 2분' };
+      }
+      if (km <= 1.3) {
+        const mins = Math.max(3, Math.round((km * 1.25 / 4.2) * 60));
+        return { mode: 'walk', icon: '🚶', text: `도보(예상 · 직선 ${km.toFixed(1)}km)`, mins, timeLabel: `약 ${mins}분` };
+      }
+      const mins = Math.max(10, Math.round((km * 1.3 / 24) * 60 + 8));
+      return { mode: 'transit', icon: '🚆', text: `대중교통(예상 · 직선 ${km.toFixed(1)}km)`, mins, timeLabel: `약 ${mins}분` };
+    }
+
+    function formatTotalDuration(totalMins) {
+      if (totalMins < 60) return `약 ${totalMins}분`;
+      const h = Math.floor(totalMins / 60);
+      const m = totalMins % 60;
+      return m === 0 ? `약 ${h}시간` : `약 ${h}시간 ${m}분`;
+    }
+
     function clone(obj) {
       return JSON.parse(JSON.stringify(obj));
     }
@@ -2268,6 +2404,13 @@
           <strong>시간:</strong> ${escHtml(s.hours || '운영시간 미지정')}
           ${s.note ? ` · ${escHtml(s.note)}` : ''}
         </div>
+        ${idx < stops.length - 1 ? (() => {
+          const nextLeg = getTransferLeg(s, stops[idx + 1]);
+          return `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;">
+            <strong style="color:var(--navy-soft);">다음 이동 (${idx + 1}→${idx + 2}):</strong>
+            <span class="leg-pill ${escHtml(nextLeg.mode)}"><span>${nextLeg.icon}</span><span>${escHtml(nextLeg.text)}</span><span class="leg-time">${escHtml(nextLeg.timeLabel)}</span></span>
+          </div>`;
+        })() : ''}
         ${(s.pros || s.cons) ? `
           <div class="spotlight-grid">
             <div class="pros-cons-box pros"><strong>👍 장점</strong>${escHtml(s.pros || '기록 없음')}</div>
@@ -2291,6 +2434,23 @@
       }
       const list = document.getElementById('stopList');
 
+      const summaryBadge = document.getElementById('travelSummaryBadge');
+      if (stops.length >= 2) {
+        const legs = stops.slice(0, -1).map((st, i) => getTransferLeg(st, stops[i + 1]));
+        const totalMins = legs.reduce((sum, l) => sum + (l.mins || 0), 0);
+        const walkCnt = legs.filter((l) => l.mode === 'walk').length;
+        const transitCnt = legs.filter((l) => l.mode === 'transit').length;
+        const busCnt = legs.filter((l) => l.mode === 'bus').length;
+        const parts = [];
+        if (busCnt) parts.push(`🚌 리무진 ${busCnt}`);
+        if (transitCnt) parts.push(`🚆 대중교통 ${transitCnt}`);
+        if (walkCnt) parts.push(`🚶 도보 ${walkCnt}`);
+        summaryBadge.textContent = `이동 ${legs.length}구간 · 총 ${formatTotalDuration(totalMins)} (${parts.join(' · ')})`;
+        summaryBadge.hidden = false;
+      } else {
+        summaryBadge.hidden = true;
+      }
+
       if (!stops.length) {
         list.innerHTML = `
           <div class="empty-state">
@@ -2300,6 +2460,18 @@
         `;
       } else {
         list.innerHTML = stops.map((s, idx) => {
+          const nextLegHtml = idx < stops.length - 1 ? (() => {
+            const leg = getTransferLeg(s, stops[idx + 1]);
+            return `
+              <div class="leg-connector" aria-label="${idx + 1}번에서 ${idx + 2}번으로 이동">
+                <span class="leg-pill ${escHtml(leg.mode)}">
+                  <span>${leg.icon}</span>
+                  <span>${escHtml(leg.text)}</span>
+                  <span class="leg-time">${escHtml(leg.timeLabel)}</span>
+                </span>
+              </div>
+            `;
+          })() : '';
           const isSelected = s.id === selectedStopId;
           const catClass = s.category || 'spot';
           const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat && s.lng ? `${s.lat},${s.lng}` : `${s.name} Osaka`)}`;
@@ -2343,7 +2515,7 @@
                   ` : ''}
                 </div>
               </div>
-            </article>
+            </article>${nextLegHtml}
           `;
         }).join('');
       }
