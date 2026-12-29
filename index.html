@@ -917,6 +917,35 @@
     }
     .text-link:hover { text-decoration: underline; }
 
+    .nearby-shopping {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+    .nearby-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--navy-soft);
+      margin-right: 3px;
+      white-space: nowrap;
+    }
+    .shop-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #F7F1E7;
+      border: 1px solid #E5D9C5;
+      color: #5C4E3E;
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
     .leg-connector {
       display: flex;
       align-items: center;
@@ -1429,7 +1458,7 @@
             <li><strong>Day 2 (1/28):</strong> LUCUA SOUTH 11F 치이카와 파크 스토어 방문 원할 경우 <strong>전날 1/27 19:00 LINE 무료 정리권</strong> 필수.</li>
             <li><strong>Day 2 (1/28):</strong> KITTE 오사카 3F 치이카와 베이커리 OSAKA 19:35 예약(20:00 마감) → <strong>19:20~25 도착 권장</strong>. (HEP FIVE B1F 매지컬 치이카와 스토어는 예약 불필요!)</li>
             <li><strong>Day 3 (1/29 금):</strong> 교토 당일치기! 평일이라 <strong>모구모구 혼포(17:30 마감)</strong>와 <strong>시조카와라마치 치이카와 랜드</strong> 모두 예약 불필요.</li>
-            <li><strong>Day 4 (1/30):</strong> 도톤플라자 리무진버스는 선착순·만석 주의 → 대안으로 난카이 난바역 라피트 지정석 고려.</li>
+            <li><strong>Day 4 (1/30 토):</strong> 오전 마지막 쇼핑(돈키호테·빅카메라·다카시마야) 후 늦어도 <strong>13:30~14:00 공항 출발</strong>! 도톤플라자 만석 주의 → 대안 난카이 난바역 라피트 지정석(약 38분).</li>
           </ul>
         </div>
       </div>
@@ -1566,7 +1595,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'osaka_2027_lee_family_planner_v6';
+    const STORAGE_KEY = 'osaka_2027_lee_family_planner_v7';
 
     // Map images are mounted directly as <img> elements inside #mapStage for instant parsing & zero JS bloat.
 
@@ -1574,7 +1603,7 @@
       day1: { id: 'day1', label: 'Day 1', date: '1/27(수)', title: '난바 · 신사이바시 · 도톤보리', short: '난바·신사이바시', center: { lat: 34.6691, lng: 135.5014 } },
       day2: { id: 'day2', label: 'Day 2', date: '1/28(목)', title: '우메다 (JR오사카·HEP FIVE·공중정원)', short: '우메다', center: { lat: 34.7035, lng: 135.4970 } },
       day3: { id: 'day3', label: 'Day 3', date: '1/29(금)', title: '교토 당일치기 (후시미 이나리 · 기요미즈데라 · 카와라마치)', short: '교토 당일', center: { lat: 34.9850, lng: 135.7740 }, routeNote: '게이한 본선 환승 1회 순환 동선: 난바→요도야바시→후시미이나리→기요미즈고조→기온시조→요도야바시→난바 복귀 (1/29 금요일 평일이라 모구모구 혼포·시조카와라마치 예약 불필요).' },
-      day4: { id: 'day4', label: 'Day 4', date: '1/30(토)', title: '체크아웃 · 도톤플라자 · 간사이공항 귀국', short: '귀국', center: { lat: 34.5500, lng: 135.3700 }, routeNote: '숙소(온야도 노노 난바)에서 출발해 국제선 귀국편으로 간사이 공항(KIX)에서 일정이 자연스럽게 종료됩니다 (숙소 복귀 없음).' }
+      day4: { id: 'day4', label: 'Day 4', date: '1/30(토)', title: '체크아웃 · 도톤플라자 · 간사이공항 귀국', short: '귀국', center: { lat: 34.5500, lng: 135.3700 }, routeNote: '체크아웃 후 오전 마지막 쇼핑을 마치고 늦어도 13:30~14:00에는 공항으로 이동합니다 (7C1394 17:00 출발 · KIX 종료, 숙소 복귀 없음).' }
     };
 
     const DEFAULT_DAYS = {
@@ -1896,16 +1925,62 @@
         {
           id: 'd4-hotel',
           name: '온야도 노노 난바 내추럴 핫 스프링',
-          shortName: '체크아웃·짐 보관',
+          shortName: '숙소 체크아웃',
           category: 'hotel',
           rating: '4.3/5 (2.4K)',
           hours: '조식 뷔페 · 체크아웃 · 짐 보관',
           kid: '아이 강추',
           reserved: '1/30 체크아웃',
-          pros: '마지막 날도 조식 뷔페 든든히 먹고 체크아웃 후 짐 보관 편리.',
-          cons: '난바역 방향 이동 시 도보 거리 약간 있음.',
-          note: '도톤플라자 리무진버스 승차장이 가까워 공항 이동이 수월합니다.',
-          lat: 34.6683, lng: 135.5059, x: 82, y: 24
+          pros: '마지막 날도 조식 뷔페 후 짐을 맡기고 가볍게 오전 쇼핑 가능.',
+          cons: '체크아웃 후 도톤플라자 리무진 승차 전 짐 회수 시간 확보 필요.',
+          note: '오전 쇼핑 후 숙소에서 짐을 찾아 도톤플라자로 이동하세요.',
+          lat: 34.6683, lng: 135.5059, x: 83, y: 17,
+          shopping: ['돈키호테 도톤보리점', '빅카메라 난바점', '다이코쿠 드럭스토어', '세리아/다이소']
+        },
+        {
+          id: 'd4-donki',
+          name: '돈키호테 도톤보리점',
+          shortName: '돈키호테 도톤보리',
+          category: 'spot',
+          rating: '3.8/5 (1.1만+)',
+          hours: '24시간 영업 (오전 일찍 추천)',
+          kid: '아이 OK',
+          reserved: '오전 쇼핑 추천',
+          pros: '오전 일찍 체크아웃 후 대기 없이 들러 간식·드럭·기념품 마지막 쇼핑 가능.',
+          cons: '야간·주말 계산 줄 길고 통로 좁음.',
+          note: '주소: 7-13 Souemoncho, Chuo Ward, Osaka. 여권 지참 시 택스프리 이용 가능.',
+          lat: 34.6693, lng: 135.5030, x: 66, y: 11,
+          shopping: ['돈키호테 도톤보리점', '마츠모토키요시', '선드럭 도톤보리', '드럭스토어 거리']
+        },
+        {
+          id: 'd4-takashimaya',
+          name: '오사카 다카시마야 (선택 코스)',
+          shortName: '오사카 다카시마야',
+          category: 'spot',
+          rating: '4.1/5 (1.7만+)',
+          hours: '10:00~20:00 (난카이 난바역 직결)',
+          kid: '아이 OK',
+          reserved: '선택 코스',
+          pros: '지하 1층 고급 과자 기념품·손수건, 5,000엔 이상 택스프리.',
+          cons: '오픈(10:00) 전 입장 불가, 백화점 마감 쇼핑은 시간 배분 필요.',
+          note: '주소: 5 Chome-1-5 Namba. 만석 대비 라피트 탑승역(난카이 난바역)과 바로 직결됩니다.',
+          lat: 34.6644, lng: 135.5015, x: 72, y: 42,
+          shopping: ['다카시마야 지하 식품관', '손수건/기념품 코너', '유니클로 난바시티', '무인양품(MUJI)']
+        },
+        {
+          id: 'd4-bic',
+          name: '빅카메라 난바점 (선택 코스)',
+          shortName: '빅카메라 난바점',
+          category: 'spot',
+          rating: '4.0/5 (2만+)',
+          hours: '10:00~22:00',
+          kid: '아이 강추',
+          reserved: '선택 코스',
+          pros: '가전·뷰티·장난감·캐릭터 굿즈 등 마지막 쇼핑, 숙소에서 도보 3~5분.',
+          cons: '층수가 높아 필요한 층(장난감/뷰티/가전)을 먼저 정해두면 빠름.',
+          note: '주소: 2 Chome-10-1 Sennichimae. 온야도 노노 난바와 초근접.',
+          lat: 34.6657, lng: 135.5044, x: 88, y: 31,
+          shopping: ['빅카메라 가전·뷰티', '에디온 난바본점', 'ABC마트', '돈키호테 난바센니치마에']
         },
         {
           id: 'd4-bus',
@@ -1913,13 +1988,14 @@
           shortName: '도톤플라자 승차장',
           category: 'spot',
           rating: '공항 직행',
-          hours: '12:30~13:30 여유 대기 권장',
+          hours: '12:30~13:30 여유 대기 (13:30~14:00 출발 마감)',
           kid: '아이 OK',
           reserved: '선착순 · 만석 주의',
-          pros: '환승 없이 간사이 공항까지 한 번에 이동해 10세 아이와 캐리어 동반 시 매우 편함.',
+          pros: '환승 없이 간사이 공항까지 한 번에 이동해 아이와 캐리어 동반 시 매우 편함.',
           cons: '선착순이라 만석 시 다음 버스를 기다려야 할 수 있음.',
-          note: '만석 대비 대안: 난카이 난바역에서 라피트(Rapi:t) 지정석 이용.',
-          lat: 34.6694, lng: 135.5067, x: 75, y: 36
+          note: '17:00 출발(7C1394) 수속 시간을 고려해 늦어도 13:30~14:00에는 출발! 대안: 난카이 난바역 라피트(약 38분).',
+          lat: 34.6694, lng: 135.5067, x: 74, y: 27,
+          shopping: ['도톤플라자 면세 매장', '패밀리마트 편의점', '다이코쿠 드럭스토어']
         },
         {
           id: 'd4-kix',
@@ -1931,9 +2007,10 @@
           kid: '아이 OK',
           reserved: '귀국편 확정 · 15kg',
           pros: '자동출입국 처리가 빠르고, T2 이동 무료 셔틀 안내가 잘 되어 있음.',
-          cons: 'T2 면세점·식당 선택지가 제한적이라 식사·쇼핑은 여유 있게 계획 권장.',
-          note: '제주항공 7C1394 (위탁수하물 1인 15kg 포함). 출국 수속 및 T2 셔틀 시간 감안해 최소 2시간 반~3시간 전 도착.',
-          lat: 34.4320, lng: 135.2304, x: 20, y: 73
+          cons: 'T2 면세점·식당 선택지가 제한적이라 쇼핑은 T1/시내에서 마치는 것이 유리.',
+          note: '제주항공 7C1394 (위탁수하물 1인 15kg 포함). 출국 수속 및 T2 셔틀 시간 감안해 여유 도착.',
+          lat: 34.4320, lng: 135.2304, x: 20, y: 73,
+          shopping: ['KIX T1 면세점', '포켓몬 스토어(KIX)', '로이즈·도쿄바나나', 'T2 면세·편의점']
         }
       ]
     };
@@ -2087,9 +2164,16 @@
       'd3-kiyomizu->d3-kawaramachi': { mode: 'walk', icon: '🚶', text: '도보 (산넨자카·기온 경유, 버스 약 20분)', mins: 25, timeLabel: '약 25분' },
       'd3-kawaramachi->d3-hotel-return': { mode: 'transit', icon: '🚆', text: '도보 기온시조역 → 게이한 본선(요도야바시) → 미도스지선(난바) + 도보', mins: 75, timeLabel: '약 75분' },
 
-      // Day 4 (1/30 토, 체크아웃·귀국)
-      'd4-hotel->d4-bus': { mode: 'walk', icon: '🚶', text: '도보', mins: 5, timeLabel: '약 5분' },
-      'd4-bus->d4-kix': { mode: 'bus', icon: '🚌', text: '공항 리무진버스 (토요일 혼잡 대비 30~60분 여유 대기 · 대안 난카이 난바역 라피트 약 38분)', mins: 60, timeLabel: '약 60분' }
+      // Day 4 (1/30 토, 오전 쇼핑 · 체크아웃 · 귀국)
+      'd4-hotel->d4-donki': { mode: 'walk', icon: '🚶', text: '도보', mins: 6, timeLabel: '약 6분' },
+      'd4-donki->d4-takashimaya': { mode: 'walk', icon: '🚶', text: '도보 (선택 코스)', mins: 10, timeLabel: '약 10분' },
+      'd4-takashimaya->d4-bic': { mode: 'walk', icon: '🚶', text: '도보 (선택 코스)', mins: 5, timeLabel: '약 5분' },
+      'd4-bic->d4-bus': { mode: 'walk', icon: '🚶', text: '도보 (숙소 짐 회수 경유 시 +3분)', mins: 6, timeLabel: '약 6분' },
+      'd4-bus->d4-kix': { mode: 'bus', icon: '🚌', text: '공항 리무진버스 (13:30~14:00 출발 마감 권장 · 대안 난카이 난바역 라피트 약 38분)', mins: 60, timeLabel: '약 60분' },
+      // Optional skip-order shortcuts
+      'd4-hotel->d4-bic': { mode: 'walk', icon: '🚶', text: '도보', mins: 4, timeLabel: '약 4분' },
+      'd4-hotel->d4-takashimaya': { mode: 'walk', icon: '🚶', text: '도보', mins: 8, timeLabel: '약 8분' },
+      'd4-hotel->d4-bus': { mode: 'walk', icon: '🚶', text: '도보', mins: 5, timeLabel: '약 5분' }
     };
 
     function haversineKm(lat1, lng1, lat2, lng2) {
@@ -2119,6 +2203,52 @@
       }
       const mins = Math.max(10, Math.round((km * 1.3 / 24) * 60 + 8));
       return { mode: 'transit', icon: '🚆', text: `대중교통(예상 · 직선 ${km.toFixed(1)}km)`, mins, timeLabel: `약 ${mins}분` };
+    }
+
+    const NEARBY_SHOPPING = {
+      // Day 1 (난바 · 신사이바시 · 도톤보리)
+      'd1-kix': ['KIX T1 면세점', '포켓몬 스토어(KIX)', '로이즈·과자 기념품', '로손/패밀리마트'],
+      'd1-hotel': ['돈키호테 도톤보리점', '빅카메라 난바점', '다이코쿠 드럭스토어', '세리아/다이소'],
+      'd1-kuromon': ['빅카메라 난바점', '에디온 난바본점', '다이코쿠 드럭스토어', 'GU·다이소(난바)'],
+      'd1-parco': ['유니클로 신사이바시', 'GU 신사이바시', '로프트(Loft)', '무인양품(MUJI)'],
+      'd1-pokemon-dx': ['다이마루 지하 식품관', '유니클로 신사이바시', '프랑프랑(Francfranc)', 'ABC마트'],
+      'd1-glico': ['돈키호테 도톤보리점', '마츠모토키요시', '선드럭 도톤보리', 'ABC마트'],
+      'd1-hotel-return': ['돈키호테 도톤보리점', '다이코쿠 드럭스토어', '빅카메라 난바점', '편의점(야식·간식)'],
+
+      // Day 2 (우메다)
+      'd2-hotel-start': ['난바 지하상가(난바워크)', '다카시마야 지하 식품관', '편의점'],
+      'd2-nakazaki': ['로프트(Loft) 우메다', '빈티지·소품 편집숍', '한큐 백화점'],
+      'd2-kiddyland': ['한큐 백화점 지하 식품관', '유니클로 우메다', '무인양품(MUJI)', '다이소(한큐삼번가)'],
+      'd2-hepfive': ['HEP FIVE 패션·잡화', 'ABC마트 우메다', '돈키호테 우메다본점', 'GU 우메다'],
+      'd2-magical-chiikawa': ['HEP FIVE 캐릭터숍', '돈키호테 우메다본점', '로프트(Loft) 우메다', 'ABC마트'],
+      'd2-pokemon': ['LUCUA 쇼핑몰', '한신 백화점 지하 식품관', '프랑프랑(Francfranc)', '유니클로'],
+      'd2-sky': ['그랜드 프론트 오사카', '무인양품(MUJI)', '요도바시 카메라'],
+      'd2-kitte': ['KITTE 특산품·기념품', '한신 백화점 지하 식품관', '다이마루 우메다', '마츠모토키요시'],
+      'd2-hotel-return': ['돈키호테 도톤보리점', '다이코쿠 드럭스토어', '편의점'],
+
+      // Day 3 (교토 당일치기)
+      'd3-hotel-start': ['난바역 편의점·드럭', '난바워크(지하상가)', '세븐일레븐'],
+      'd3-fushimi': ['후시미 이나리 참도 기념품', '여우 오마모리·잡화점', '로손(역 앞)'],
+      'd3-mogumogu': ['교토 한정 화과자·말차', '후시미 참도 기념품점', '다이코쿠(교토 방면)'],
+      'd3-kiyomizu': ['산넨자카·니넨자카 공예점', '지브리·동구리 공화국', '유자·말차 과자점', '교토 손수건숍'],
+      'd3-kawaramachi': ['다카시마야 교토점', '로프트(Loft)·무인양품', '돈키호테 시조카와라마치', '유니클로·GU'],
+      'd3-hotel-return': ['돈키호테 도톤보리점', '빅카메라 난바점', '편의점(야식·간식)'],
+
+      // Library extras
+      'lib-yasaka': ['에디온 난바본점', '다카시마야 지하 식품관', '난바 파크스'],
+      'lib-shinsekai': ['메가 돈키호테 신세카이', '쓰텐카쿠 기념품숍', 'ABC마트'],
+      'lib-housing': ['덴진바시스지 상점가', '다이소·드럭스토어', '세리아'],
+      'lib-chiikawa-park': ['LUCUA 쇼핑몰', '한신 백화점 지하 식품관', '무인양품(MUJI)'],
+      'lib-kaiyukan': ['덴포잔 마켓플레이스', '레고랜드 숍', '오사카 기념품점'],
+      'lib-tempozan': ['덴포잔 마켓플레이스', '편의점·디저트숍', '기념품 거리'],
+      'lib-castle': ['조 테라스 오사카', '오사카 성 기념품숍', '로손'],
+      'lib-usj': ['유니버설 시티워크', '마츠모토키요시(시티워크)', 'GAP·캐릭터 숍']
+    };
+
+    function getNearbyShopping(stop) {
+      if (Array.isArray(stop.shopping) && stop.shopping.length) return stop.shopping;
+      if (NEARBY_SHOPPING[stop.id]) return NEARBY_SHOPPING[stop.id];
+      return [];
     }
 
     function formatTotalDuration(totalMins) {
@@ -2411,6 +2541,14 @@
             <span class="leg-pill ${escHtml(nextLeg.mode)}"><span>${nextLeg.icon}</span><span>${escHtml(nextLeg.text)}</span><span class="leg-time">${escHtml(nextLeg.timeLabel)}</span></span>
           </div>`;
         })() : ''}
+        ${(() => {
+          const shops = getNearbyShopping(s);
+          if (!shops.length) return '';
+          return `<div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11px;">
+            <strong style="color:var(--navy-soft);margin-right:2px;">🛍️ 근처 쇼핑:</strong>
+            ${shops.map((sh) => `<span class="shop-chip">${escHtml(sh)}</span>`).join('')}
+          </div>`;
+        })()}
         ${(s.pros || s.cons) ? `
           <div class="spotlight-grid">
             <div class="pros-cons-box pros"><strong>👍 장점</strong>${escHtml(s.pros || '기록 없음')}</div>
@@ -2498,6 +2636,14 @@
                   <div class="stop-meta">
                     <span>🕒 ${escHtml(s.hours || '운영시간 미지정')}</span>
                   </div>
+                  ${(() => {
+                    const shops = getNearbyShopping(s);
+                    if (!shops.length) return '';
+                    return `<div class="nearby-shopping" aria-label="근처 한국인 인기 쇼핑처">
+                      <span class="nearby-label">🛍️ 근처 쇼핑</span>
+                      ${shops.map((sh) => `<span class="shop-chip">${escHtml(sh)}</span>`).join('')}
+                    </div>`;
+                  })()}
                   ${isSelected ? `
                     <div class="stop-details">
                       ${s.note ? `<div class="detail-note">${escHtml(s.note)}</div>` : ''}
