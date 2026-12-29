@@ -1767,14 +1767,14 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'osaka_2027_lee_family_planner_v9';
+    const STORAGE_KEY = 'osaka_2027_lee_family_planner_v11';
 
     // Map images are mounted directly as <img> elements inside #mapStage for instant parsing & zero JS bloat.
 
     const DAY_META = {
       day1: { id: 'day1', label: 'Day 1', date: '1/27(수)', title: '난바 · 신사이바시 · 도톤보리', short: '난바·신사이바시', center: { lat: 34.6691, lng: 135.5014 } },
       day2: { id: 'day2', label: 'Day 2', date: '1/28(목)', title: '우메다 (JR오사카·HEP FIVE·공중정원)', short: '우메다', center: { lat: 34.7035, lng: 135.4970 } },
-      day3: { id: 'day3', label: 'Day 3', date: '1/29(금)', title: '교토 당일치기 (후시미 이나리 · 기요미즈데라 · 카와라마치)', short: '교토 당일', center: { lat: 34.9850, lng: 135.7740 }, routeNote: '게이한 본선 환승 1회 순환 동선: 난바→요도야바시→후시미이나리→기요미즈고조→기온시조→요도야바시→난바 복귀 (1/29 금요일 평일이라 모구모구 혼포·시조카와라마치 예약 불필요).' },
+      day3: { id: 'day3', label: 'Day 3', date: '1/29(금)', title: '교토 당일치기 (후시미 이나리 · 기요미즈데라 · 카와라마치)', short: '교토 당일', center: { lat: 34.9850, lng: 135.7740 }, routeNote: '게이한 본선 환승 1회 순환 동선: 난바→후시미이나리→모구모구 혼포→산주산겐도→기요미즈데라→야사카 신사→시조카와라마치→니시키 시장→난바 복귀 (평일 예약 불필요).' },
       day4: { id: 'day4', label: 'Day 4', date: '1/30(토)', title: '체크아웃 · 도톤플라자 · 간사이공항 귀국', short: '귀국', center: { lat: 34.5500, lng: 135.3700 }, routeNote: '체크아웃 후 오전 마지막 쇼핑을 마치고 늦어도 13:30~14:00에는 공항으로 이동합니다 (7C1394 17:00 출발 · KIX 종료, 숙소 복귀 없음).' }
     };
 
@@ -1865,6 +1865,21 @@
           lat: 34.6691, lng: 135.5014, x: 58, y: 43
         },
         {
+          id: 'd1-hozenji',
+          name: '호젠지 (도톤보리)',
+          shortName: '호젠지',
+          category: 'spot',
+          rating: '4.4/5 (4.8K)',
+          hours: '24시간',
+          kid: '아이 OK',
+          reserved: '저녁 산책 추천',
+          pros: '도톤보리 번화가 옆 골목의 아담한 사찰, 이끼 낀 불상에 물을 뿌리며 소원 비는 체험, 밤 분위기 추천.',
+          cons: '골목이 좁아 저녁 피크엔 잠시 대기할 수 있음.',
+          note: '주소: 1 Chome-2-16 Namba, Chuo Ward, Osaka. 도톤보리 메인 거리에서 도보 약 2~3분, 오코노미야끼/야키니쿠 식사 전후에 들르기 딱 좋습니다.',
+          url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e714b932b423:0xf53984b15c3e6f53?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+          lat: 34.6680, lng: 135.5026, x: 64, y: 49
+        },
+        {
           id: 'd1-hotel-return',
           name: '온야도 노노 난바 (복귀)',
           shortName: '숙소 복귀',
@@ -1923,20 +1938,6 @@
           lat: 34.7061, lng: 135.4986, x: 41, y: 26
         },
         {
-          id: 'd2-hepfive',
-          name: '헵파이브 관람차',
-          shortName: '헵파이브 관람차',
-          category: 'spot',
-          rating: '도심 명소',
-          hours: '11:00~22:45',
-          kid: '아이 강추',
-          reserved: '',
-          pros: '우메다 도심을 내려다보는 빨간 관람차, 내부 블루투스 스피커로 가족 음악 감상 가능.',
-          cons: '인기 시간대 탑승 대기 있을 수 있음.',
-          note: '실내 곤돌라라 1월에도 비교적 따뜻하게 오사카 시내 전망 감상 가능.',
-          lat: 34.7042, lng: 135.5006, x: 72, y: 20
-        },
-        {
           id: 'd2-magical-chiikawa',
           name: '매지컬 치이카와 스토어 우메다 HEP FIVE점',
           shortName: '매지컬 치이카와',
@@ -1947,8 +1948,23 @@
           reserved: '예약 불필요',
           pros: '매지컬 시리즈 한정 굿즈 다양, 헵파이브 관람차와 같은 건물이라 이동 부담 제로.',
           cons: '주말 대기 있을 수 있음.',
-          note: 'HEP FIVE B1F 위치. 워크인 방문 가능해 관람차 탑승 전후에 바로 둘러보기 좋습니다.',
+          note: 'HEP FIVE B1F 위치. 워크인 쇼핑 직후 엘리베이터로 7층 헵파이브 관람차 이동(약 2분).',
           lat: 34.7042, lng: 135.5005, x: 78, y: 31
+        },
+        {
+          id: 'd2-hepfive',
+          name: '헵파이브 관람차',
+          shortName: '헵파이브 관람차',
+          category: 'spot',
+          rating: '4.5/5 (7.7K)',
+          hours: '11:00~22:45 (HEP FIVE 7F)',
+          kid: '아이 강추',
+          reserved: '',
+          pros: '매지컬 치이카와 스토어(B1F)와 같은 건물 7층. 내부 블루투스 스피커로 음악 들으며 시내 전망 감상.',
+          cons: '인기 시간대 탑승 대기 있을 수 있음.',
+          note: '주소: HEP FIVE 7F, 5-15 Kakudacho, Kita Ward, Osaka. 매지컬 치이카와 스토어 직후 엘리베이터 이동 약 2분.',
+          url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e693a3c00001:0xab7a911d9eafca70?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+          lat: 34.7042, lng: 135.5006, x: 72, y: 20
         },
         {
           id: 'd2-pokemon',
@@ -1966,16 +1982,17 @@
         },
         {
           id: 'd2-sky',
-          name: '우메다 스카이 빌딩 공중정원 전망대',
+          name: '우메다 스카이빌딩 (공중정원 전망대)',
           shortName: '우메다 스카이빌딩',
           category: 'spot',
-          rating: '야경 명소',
-          hours: '09:30~22:30 (노을·야경)',
+          rating: '4.4/5 (45.8K)',
+          hours: '09:30~22:00 (해 질 녘·야경 추천)',
           kid: '아이 OK',
           reserved: '',
-          pros: '오사카 시내와 강이 한눈에 내려다보이는 탁 트인 360도 파노라마 야경.',
-          cons: '1월 말 야외 옥상 전망대는 강추위가 매서움 — 방한 대비 필수.',
-          note: '노을~야경 타이밍 방문 후 KITTE 오사카 예약 시간(19:35) 맞춰 여유 있게 이동.',
+          pros: '오사카 대표 공중정원 전망대. 해 질 녘/야경 코스 추천.',
+          cons: '1월 말 야외 옥상 전망대는 강추위 대비 필수.',
+          note: '주소: 1 Chome-1-88 Oyodonaka, Kita Ward, Osaka. 우메다 중심에서 도보 약 10~15분, 치이카와 베이커리(19:35, KITTE 3F) 전 해 질 녘 방문 추천(KITTE까지 도보 약 10~12분).',
+          url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e6889074276f:0x57c2e32670decafd?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
           lat: 34.7053, lng: 135.4896, x: 29, y: 36
         },
         {
@@ -2051,6 +2068,21 @@
           lat: 34.9675, lng: 135.7706, x: 68, y: 84
         },
         {
+          id: 'd3-sanjusangendo',
+          name: '렌게오인 (산주산겐도)',
+          shortName: '산주산겐도',
+          category: 'spot',
+          rating: '4.7/5 (18.4K)',
+          hours: '09:00~16:00 (입장료 600엔)',
+          kid: '아이 OK',
+          reserved: '실내 코스',
+          pros: '1,001구 천수관음상, 실내 위주라 1월 겨울에도 쾌적하게 관람 가능.',
+          cons: '내부 촬영 금지, 16:00 마감이라 오후 일찍 방문 권장.',
+          note: '주소: 657 Sanjusangendomawari, Higashiyama Ward, Kyoto. 후시미이나리역→시치조역(약 7분) + 도보 약 7분.',
+          url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x600108ca8f9b80b3:0xaa2b01ebdb651688?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+          lat: 34.9879, lng: 135.7717, x: 56, y: 58
+        },
+        {
           id: 'd3-kiyomizu',
           name: '기요미즈데라(청수사)',
           shortName: '기요미즈데라',
@@ -2065,6 +2097,21 @@
           lat: 34.9949, lng: 135.7850, x: 84, y: 27
         },
         {
+          id: 'd3-yasaka',
+          name: '야사카 신사 (교토 기온)',
+          shortName: '야사카 신사',
+          category: 'spot',
+          rating: '4.4/5 (35.0K)',
+          hours: '24시간',
+          kid: '아이 OK',
+          reserved: '기온 포토존',
+          pros: '기온의 상징, 화려한 붉은 누문 포토존. 저녁 조명 켜질 때도 분위기 좋음.',
+          cons: '기온 중심이라 인파가 많은 편.',
+          note: '주소: 625 Gionmachi Kitagawa, Higashiyama Ward, Kyoto. 산넨자카/니넨자카에서 도보 약 10~12분, 기온 거리·하나미코지까지 도보 약 3~5분.',
+          url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x60010879a010eca9:0xc77ac89d5a241ae9?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+          lat: 35.0037, lng: 135.7786, x: 64, y: 31
+        },
+        {
           id: 'd3-kawaramachi',
           name: '치이카와 랜드 시조카와라마치점 (키디랜드 3F)',
           shortName: '시조카와라마치',
@@ -2077,6 +2124,21 @@
           cons: '주말 혼잡.',
           note: '평일 예약 불필요 (단, 신상품 발매일만 LINE 정리권 여부 확인). 저녁 식사까지 여기서 해결하면 동선이 깔끔!',
           lat: 35.0067, lng: 135.7694, x: 42, y: 28
+        },
+        {
+          id: 'd3-nishiki',
+          name: '니시키 시장',
+          shortName: '니시키 시장',
+          category: 'spot',
+          rating: '4.3/5 (56.8K)',
+          hours: '주간~저녁 (점포별 상이, 17~18시 마감 다수)',
+          kid: '아이 강추',
+          reserved: '교토의 부엌',
+          pros: '400년 전통 교토의 부엌, 따뜻한 길거리 간식·특산물 구경.',
+          cons: '좁은 아케이드라 유모차·큰 짐 이동 주의, 저녁 늦게 가면 마감 점포 많음.',
+          note: '주소: Nakagyo Ward, Kyoto. 시조카와라마치(키디랜드)에서 도보 약 5~7분, 이후 게이한 기온시조역 또는 한큐 교토카와라마치역 복귀(도보 약 7~10분).',
+          url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6001089ccd8ccb4f:0xb69ea31001ec6c9c?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+          lat: 35.0050, lng: 135.7649, x: 29, y: 22
         },
         {
           id: 'd3-hotel-return',
@@ -2108,6 +2170,22 @@
           note: '오전 쇼핑 후 숙소에서 짐을 찾아 도톤플라자로 이동하세요.',
           lat: 34.6683, lng: 135.5059, x: 83, y: 17,
           shopping: ['돈키호테 도톤보리점', '빅카메라 난바점', '다이코쿠 드럭스토어', '세리아/다이소']
+        },
+        {
+          id: 'd4-yasaka',
+          name: '난바 야사카 신사',
+          shortName: '난바 야사카 신사',
+          category: 'spot',
+          rating: '4.5/5 (18.6K)',
+          hours: '06:30~17:00 (아침 산책 추천)',
+          kid: '아이 OK',
+          reserved: '아침 산책',
+          pros: '거대한 사자 머리 무대가 인상적인 포토존. 10:00 백화점/쇼핑몰 오픈 전 아침 산책 코스로 적합.',
+          cons: '신사 규모는 아담한 편이며 인기 시간대 포토 대기 있을 수 있음.',
+          note: '주소: 2 Chome-9-19 Motomachi, Naniwa Ward, Osaka. 온야도 노노 난바 체크아웃 직후(도보 약 12~15분), 이후 오전 쇼핑 동선(13:30~14:00 공항 출발 마감)으로 연결.',
+          url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e77279bd5541:0x80c374197554ea9f?entry=gemini&utm_source=gemini&utm_campaign=gem-default',
+          lat: 34.6615, lng: 135.4967, x: 61, y: 31,
+          shopping: ['에디온 난바본점', '다카시마야 지하 식품관', '칼디 난바시티(11시~)', '빅카메라 난바점']
         },
         {
           id: 'd4-donki',
@@ -2413,27 +2491,32 @@
       'd1-kuromon->d1-parco': { mode: 'walk', icon: '🚶', text: '도보 (또는 니혼바시/난바역→신사이바시역 지하철 1정거장 약 10분)', mins: 15, timeLabel: '약 15분' },
       'd1-parco->d1-pokemon-dx': { mode: 'walk', icon: '🚶', text: '도보 (바로 옆 건물)', mins: 2, timeLabel: '약 2분' },
       'd1-pokemon-dx->d1-glico': { mode: 'walk', icon: '🚶', text: '도보', mins: 8, timeLabel: '약 8분' },
-      'd1-glico->d1-hotel-return': { mode: 'walk', icon: '🚶', text: '도보', mins: 6, timeLabel: '약 6분' },
+      'd1-glico->d1-hozenji': { mode: 'walk', icon: '🚶', text: '도보 (도톤보리 골목)', mins: 3, timeLabel: '약 3분' },
+      'd1-hozenji->d1-hotel-return': { mode: 'walk', icon: '🚶', text: '도보', mins: 6, timeLabel: '약 6분' },
 
       // Day 2 (1/28 목, 우메다)
       'd2-hotel-start->d2-nakazaki': { mode: 'transit', icon: '🚆', text: '도보 난바역 → 지하철(미도스지선 우메다/다니마치선 나카자키초)', mins: 30, timeLabel: '약 30분' },
       'd2-nakazaki->d2-kiddyland': { mode: 'walk', icon: '🚶', text: '도보', mins: 10, timeLabel: '약 10분' },
-      'd2-kiddyland->d2-hepfive': { mode: 'walk', icon: '🚶', text: '도보', mins: 5, timeLabel: '약 5분' },
-      'd2-hepfive->d2-magical-chiikawa': { mode: 'walk', icon: '🚶', text: '도보 (같은 건물 B1F)', mins: 1, timeLabel: '약 1분' },
-      'd2-magical-chiikawa->d2-pokemon': { mode: 'walk', icon: '🚶', text: '도보', mins: 8, timeLabel: '약 8분' },
-      'd2-pokemon->d2-sky': { mode: 'walk', icon: '🚶', text: '도보', mins: 12, timeLabel: '약 12분' },
-      'd2-sky->d2-kitte': { mode: 'walk', icon: '🚶', text: '도보', mins: 10, timeLabel: '약 10분' },
+      'd2-kiddyland->d2-magical-chiikawa': { mode: 'walk', icon: '🚶', text: '도보', mins: 5, timeLabel: '약 5분' },
+      'd2-magical-chiikawa->d2-hepfive': { mode: 'walk', icon: '🚶', text: '엘리베이터 이동 (같은 건물 B1F→7F)', mins: 2, timeLabel: '약 2분' },
+      'd2-hepfive->d2-pokemon': { mode: 'walk', icon: '🚶', text: '도보', mins: 8, timeLabel: '약 8분' },
+      'd2-pokemon->d2-sky': { mode: 'walk', icon: '🚶', text: '도보 (우메다 중심→공중정원)', mins: 12, timeLabel: '약 12분' },
+      'd2-sky->d2-kitte': { mode: 'walk', icon: '🚶', text: '도보', mins: 11, timeLabel: '약 11분' },
       'd2-kitte->d2-hotel-return': { mode: 'transit', icon: '🚆', text: '지하철 미도스지선(우메다역→난바역) + 도보', mins: 25, timeLabel: '약 25분' },
 
       // Day 3 (1/29 금, 교토 당일치기 · 게이한선 환승 1회)
       'd3-hotel-start->d3-fushimi': { mode: 'transit', icon: '🚆', text: '지하철 미도스지선(난바→요도야바시) 환승 → 게이한 본선(후시미이나리역)', mins: 70, timeLabel: '약 70분' },
       'd3-fushimi->d3-mogumogu': { mode: 'walk', icon: '🚶', text: '도보 (참도 앞)', mins: 3, timeLabel: '약 3분' },
-      'd3-mogumogu->d3-kiyomizu': { mode: 'transit', icon: '🚆', text: '게이한 본선(후시미이나리역→기요미즈고조역) + 도보', mins: 35, timeLabel: '약 35분' },
-      'd3-kiyomizu->d3-kawaramachi': { mode: 'walk', icon: '🚶', text: '도보 (산넨자카·기온 경유, 버스 약 20분)', mins: 25, timeLabel: '약 25분' },
-      'd3-kawaramachi->d3-hotel-return': { mode: 'transit', icon: '🚆', text: '도보 기온시조역 → 게이한 본선(요도야바시) → 미도스지선(난바) + 도보', mins: 75, timeLabel: '약 75분' },
+      'd3-mogumogu->d3-sanjusangendo': { mode: 'transit', icon: '🚆', text: '게이한선 후시미이나리역→시치조역(약 7분) + 도보 약 7분', mins: 15, timeLabel: '약 15분' },
+      'd3-sanjusangendo->d3-kiyomizu': { mode: 'bus', icon: '🚌', text: '버스 또는 택시 약 10~15분 (도보 약 20~25분)', mins: 13, timeLabel: '약 13분' },
+      'd3-kiyomizu->d3-yasaka': { mode: 'walk', icon: '🚶', text: '도보 (산넨자카·니넨자카 경유)', mins: 11, timeLabel: '약 11분' },
+      'd3-yasaka->d3-kawaramachi': { mode: 'walk', icon: '🚶', text: '도보 (기온 거리·하나미코지 경유)', mins: 10, timeLabel: '약 10분' },
+      'd3-kawaramachi->d3-nishiki': { mode: 'walk', icon: '🚶', text: '도보', mins: 6, timeLabel: '약 6분' },
+      'd3-nishiki->d3-hotel-return': { mode: 'transit', icon: '🚆', text: '도보 기온시조/교토카와라마치역(7~10분) → 게이한 본선(요도야바시) → 미도스지선(난바)', mins: 80, timeLabel: '약 80분' },
 
       // Day 4 (1/30 토, 오전 쇼핑 · 체크아웃 · 귀국)
-      'd4-hotel->d4-donki': { mode: 'walk', icon: '🚶', text: '도보', mins: 6, timeLabel: '약 6분' },
+      'd4-hotel->d4-yasaka': { mode: 'walk', icon: '🚶', text: '도보 (아침 산책)', mins: 13, timeLabel: '약 13분' },
+      'd4-yasaka->d4-donki': { mode: 'walk', icon: '🚶', text: '도보', mins: 12, timeLabel: '약 12분' },
       'd4-donki->d4-takashimaya': { mode: 'walk', icon: '🚶', text: '도보 (선택 코스)', mins: 10, timeLabel: '약 10분' },
       'd4-takashimaya->d4-bic': { mode: 'walk', icon: '🚶', text: '도보 (선택 코스)', mins: 5, timeLabel: '약 5분' },
       'd4-bic->d4-bus': { mode: 'walk', icon: '🚶', text: '도보 (숙소 짐 회수 경유 시 +3분)', mins: 6, timeLabel: '약 6분' },
@@ -2481,6 +2564,7 @@
       'd1-parco': ['유니클로 신사이바시', 'GU 신사이바시', '로프트(Loft)', '무인양품(MUJI)'],
       'd1-pokemon-dx': ['다이마루 지하 식품관', '유니클로 신사이바시', 'GU 신사이바시', 'ABC마트'],
       'd1-glico': ['돈키호테 도톤보리점', '마츠모토키요시', '선드럭 도톤보리', 'ABC마트'],
+      'd1-hozenji': ['돈키호테 도톤보리점', '마츠모토키요시', '선드럭 도톤보리', '칼디 난바시티(11시~)'],
       'd1-hotel-return': ['돈키호테 도톤보리점', '칼디 난바시티(11시~)', '다이코쿠 드럭스토어', '편의점(야식·간식)'],
 
       // Day 2 (우메다)
@@ -2499,7 +2583,10 @@
       'd3-fushimi': ['후시미 이나리 참도 기념품', '여우 오마모리·잡화점', '로손(역 앞)'],
       'd3-mogumogu': ['교토 한정 화과자·말차', '후시미 참도 기념품점', '다이코쿠(교토 방면)'],
       'd3-kiyomizu': ['산넨자카·니넨자카 공예점', '지브리·동구리 공화국', '유자·말차 과자점', '교토 손수건숍'],
+      'd3-sanjusangendo': ['시치조역 편의점', '교토 전통 기념품점', '박물관 숍'],
+      'd3-yasaka': ['기온 하나미코지 소품숍', '교토 말차·화과자', '지브리·동구리 공화국', '손수건숍'],
       'd3-kawaramachi': ['다카시마야 교토점', '로프트(Loft)·무인양품', '돈키호테 시조카와라마치', '유니클로·GU'],
+      'd3-nishiki': ['니시키 먹거리·특산물', '로프트(Loft)·무인양품', '다카시마야 교토점', '다이소/드럭'],
       'd3-hotel-return': ['돈키호테 도톤보리점', '빅카메라 난바점', '편의점(야식·간식)'],
 
       // Library extras
@@ -2878,7 +2965,7 @@
       }
       const s = stops[idx];
       const dotColor = s.category === 'reserved' ? '#2B3D4F' : s.category === 'hotel' ? '#5E8F7E' : s.category === 'airport' ? '#5A8EB5' : '#DC7256';
-      const gmapsPlaceUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat && s.lng ? `${s.lat},${s.lng}` : `${s.name} Osaka`)}`;
+      const gmapsPlaceUrl = s.url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat && s.lng ? `${s.lat},${s.lng}` : `${s.name} Osaka`)}`;
 
       box.hidden = false;
       box.innerHTML = `
@@ -2975,7 +3062,7 @@
           })() : '';
           const isSelected = s.id === selectedStopId;
           const catClass = s.category || 'spot';
-          const gmapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat && s.lng ? `${s.lat},${s.lng}` : `${s.name} Osaka`)}`;
+          const gmapsUrl = s.url || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.lat && s.lng ? `${s.lat},${s.lng}` : `${s.name} Osaka`)}`;
 
           return `
             <article class="stop-card ${isSelected ? 'selected' : ''}" data-stop-id="${escHtml(s.id)}" data-index="${idx}" draggable="true">
