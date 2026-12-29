@@ -349,6 +349,7 @@
     }
 
     /* Main Workspace Grid */
+    .workspace[hidden], .food-view[hidden] { display: none !important; }
     .workspace {
       max-width: 1440px;
       margin: 14px auto 28px;
@@ -946,6 +947,163 @@
       line-height: 1.35;
     }
 
+    /* 맛집 탭 디렉터리 뷰 */
+    .food-view {
+      max-width: 1440px;
+      margin: 14px auto 32px;
+      padding: 0 20px;
+    }
+    .food-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .food-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--bg-warm);
+    }
+    .food-head h2 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .food-head p {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .food-filters {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .food-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--navy-soft);
+      font-size: 12.5px;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .food-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--navy);
+    }
+    .food-chip.active {
+      background: var(--coral);
+      border-color: var(--coral);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(220, 114, 86, 0.25);
+    }
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .food-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .food-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+    .food-card.in-route {
+      border-color: #B4D4C8;
+      background: #FAFDFB;
+    }
+    .food-card-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .food-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+      color: var(--navy-soft);
+    }
+    .food-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+    }
+    .badge-in-route {
+      background: var(--sage-light);
+      color: #2B6251;
+      border: 1px solid #B7DACD;
+    }
+    .badge-food-cat {
+      background: var(--bg-warm);
+      color: #5C4E3E;
+      border: 1px solid var(--border);
+    }
+    .meal-slot-box {
+      margin-top: 8px;
+      background: #FFF9F2;
+      border: 1px solid #F0D9B8;
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .meal-slot-head {
+      font-size: 11px;
+      font-weight: 800;
+      color: #9E5E16;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .meal-slot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--navy);
+      flex-wrap: wrap;
+    }
+    .day-tab.food-tab.active {
+      background: var(--coral);
+      border-color: var(--coral);
+    }
+    @media (max-width: 1080px) {
+      .food-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .food-view { padding-left: 14px; padding-right: 14px; }
+      .food-grid { grid-template-columns: 1fr; }
+    }
+
     .leg-connector {
       display: flex;
       align-items: center;
@@ -1397,6 +1555,20 @@
     </section>
   </main>
 
+  <section id="foodView" class="food-view" aria-label="검증된 오사카 맛집 추천" hidden>
+    <div class="food-panel">
+      <div class="food-head">
+        <div>
+          <h2>🍽️ 구글지도 평점 검증 맛집 (8개 카테고리 · 28곳)</h2>
+          <p>구글지도 평점순(동률 시 리뷰 많은 순) 정렬 · 동선 내 추천 식사 슬롯에 포함된 곳은 <strong>일정 포함</strong> 배지로 표시됩니다.</p>
+        </div>
+        <div id="foodCountBadge" class="meta-pill sage">전체 28곳</div>
+      </div>
+      <div id="foodFilters" class="food-filters" role="tablist" aria-label="음식 카테고리 필터"></div>
+      <div id="foodGrid" class="food-grid"></div>
+    </div>
+  </section>
+
   <!-- Overview Modal -->
   <div id="overviewModal" class="modal-backdrop" hidden>
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
@@ -1595,7 +1767,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'osaka_2027_lee_family_planner_v7';
+    const STORAGE_KEY = 'osaka_2027_lee_family_planner_v9';
 
     // Map images are mounted directly as <img> elements inside #mapStage for instant parsing & zero JS bloat.
 
@@ -1965,7 +2137,7 @@
           cons: '오픈(10:00) 전 입장 불가, 백화점 마감 쇼핑은 시간 배분 필요.',
           note: '주소: 5 Chome-1-5 Namba. 만석 대비 라피트 탑승역(난카이 난바역)과 바로 직결됩니다.',
           lat: 34.6644, lng: 135.5015, x: 72, y: 42,
-          shopping: ['다카시마야 지하 식품관', '손수건/기념품 코너', '유니클로 난바시티', '무인양품(MUJI)']
+          shopping: ['칼디 난바시티(11시~)', '다카시마야 지하 식품관', '유니클로 난바시티', '무인양품(MUJI)']
         },
         {
           id: 'd4-bic',
@@ -1980,7 +2152,7 @@
           cons: '층수가 높아 필요한 층(장난감/뷰티/가전)을 먼저 정해두면 빠름.',
           note: '주소: 2 Chome-10-1 Sennichimae. 온야도 노노 난바와 초근접.',
           lat: 34.6657, lng: 135.5044, x: 88, y: 31,
-          shopping: ['빅카메라 가전·뷰티', '에디온 난바본점', 'ABC마트', '돈키호테 난바센니치마에']
+          shopping: ['빅카메라 가전·뷰티', '칼디 난바시티(11시~)', '에디온 난바본점', 'ABC마트']
         },
         {
           id: 'd4-bus',
@@ -2122,6 +2294,36 @@
         lat: 34.6873, lng: 135.5262, x: 52, y: 44
       },
       {
+        id: 'lib-umeda-loft',
+        suggestedDay: 'day2',
+        name: '우메다 로프트 (한신 우메다 본점 6F)',
+        shortName: '우메다 로프트',
+        category: 'spot',
+        rating: '3.9/5 (5.8K+)',
+        hours: '10:00~20:00 (면세 약 30분 소요 유의)',
+        kid: '아이 강추',
+        reserved: '우메다 쇼핑 추천',
+        pros: '일본 문구·볼펜·스티커·캐릭터 소품이 풍성해 10세 아이와 함께 구경하기 좋음.',
+        cons: '면세 처리가 약 30분 소요된다는 후기가 있어 일정 시간 여유 필요.',
+        note: '한신 우메다 본점 6층 위치. KITTE 오사카·포켓몬센터(LUCUA)와 같은 우메다 남측 권역이라 동선이 짧음.',
+        lat: 34.7001, lng: 135.4986, x: 58, y: 69
+      },
+      {
+        id: 'lib-kaldi',
+        suggestedDay: 'day4',
+        name: '칼디 커피 팜 난바시티점 (KALDI)',
+        shortName: '칼디 난바시티',
+        category: 'spot',
+        rating: '4.1/5 (157+)',
+        hours: '11:00~21:00 (난바CITY 본관 1F)',
+        kid: '아이 OK',
+        reserved: '오전 쇼핑 선택(11시~)',
+        pros: '멜론빵·퀸아망 스프레드·모카 블렌드 드립백·카레/마파두부 소스 등 인기 선물템 가득.',
+        cons: '오픈 시간이 11:00이라 이른 오전엔 대기/방문 불가. 5,400엔 이상 구매 시 지하 2층 면세/카드 환급.',
+        note: '주소: なんばCITY 본관 1F. 오사카 다카시마야·난카이 난바역 직결이라 Day 4 오전 마지막 쇼핑 후 공항 이동에 최적.',
+        lat: 34.6641, lng: 135.5016, x: 76, y: 46
+      },
+      {
         id: 'lib-usj',
         suggestedDay: 'day3',
         name: '유니버설 스튜디오 재팬 (USJ)',
@@ -2137,6 +2339,72 @@
         lat: 34.6654, lng: 135.4323, x: 26, y: 36
       }
     ];
+
+    const FOOD_CATEGORIES = [
+      { id: 'all', label: '전체' },
+      { id: 'tonkatsu', label: '돈까스' },
+      { id: 'soba', label: '소바' },
+      { id: 'okonomiyaki', label: '오코노미야끼' },
+      { id: 'takoyaki', label: '다꼬야끼' },
+      { id: 'kushikatsu', label: '꼬치' },
+      { id: 'yakiniku', label: '야키니쿠' },
+      { id: 'sushi', label: '스시' },
+      { id: 'cafe', label: '카페' }
+    ];
+
+    const RESTAURANTS = [
+      // 돈까스
+      { id: 'f-imanara', cat: 'tonkatsu', catLabel: '돈까스', name: '돈카츠 이마나라', rating: 4.9, reviews: '2.5K', reviewNum: 2500, area: '난바·숙소 근처', addr: '1 Chome-9-20 Sennichimae, Chuo Ward', hours: '11:30~16:00, 17:00~22:30', note: '히레카츠 품절 주의, 극강의 부드러움. (동선 추천: 난바·숙소 근처)', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e77255a3ac01:0x9e1bbfc4ab858675?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: 'Day 1·4 난바' },
+      { id: 'f-nagikatsu', cat: 'tonkatsu', catLabel: '돈까스', name: 'とんかつなぎかつ 大阪アメリカ村', rating: 4.9, reviews: '515', reviewNum: 515, area: '신사이바시·아메무라', addr: 'Nishishinsaibashi 2 Chome-8-27', hours: '10:00~15:00, 17:00~22:00', note: '신사이바시·아메무라 인근.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7777ccea68d:0x72af471caffb5008?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-motomura', cat: 'tonkatsu', catLabel: '돈까스', name: '규카츠 모토무라 난바점', rating: 4.8, reviews: '14.0K', reviewNum: 14000, area: '난바', addr: 'Namba 3 Chome-3-1 B1F', hours: '11:00~22:00', note: '한국인 압도적 인기 규카츠. (4일차/난바)', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e76b53bc67e9:0xc718ee6b423ad7d3?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: 'Day 4 난바' },
+      { id: 'f-newbabe-doton', cat: 'tonkatsu', catLabel: '돈까스', name: '뉴 베이브 난바 도톤보리점', rating: 4.8, reviews: '324', reviewNum: 324, area: '도톤보리·센니치마에', addr: 'Sennichimae 1 Chome-9-10 2F', hours: '11:00~15:00, 17:00~20:00', note: '솥밥·푸딩 추천.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7005f0ef6db:0xc19bd17d26ab4af6?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-newbabe-namba', cat: 'tonkatsu', catLabel: '돈까스', name: '돈카츠 뉴베이브 난바점', rating: 4.7, reviews: '2.1K', reviewNum: 2100, area: '난바나카', addr: 'Nanbanaka 1 Chome-14-12', hours: '월~목 11~20시, 금~일 11~22시', note: '키오스크, 샐러드·밥·국 1회 리필.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e76a1cb6858d:0x11fa0f9528b47429?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+
+      // 모밀 / 소바
+      { id: 'f-namiichi', cat: 'soba', catLabel: '소바', name: '테우치소바 나미이치', rating: 4.6, reviews: '513', reviewNum: 513, area: '난바센니치마에', addr: '7-4 Nanbasennichimae', hours: '월·화·목·금 10~15시, 주말 10~17시 (수 휴무)', note: '현금 전용, 소바+장어덮밥 인기.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e76a28528bc1:0xe96bbceede57dc78?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-akari', cat: 'soba', catLabel: '소바', name: '아카리 소바', rating: 4.5, reviews: '574', reviewNum: 574, area: '도톤보리', addr: 'Dotonbori 1 Chome-1-9', hours: '11:30~14:30, 18:00~21:30 (주말 15:30까지)', note: '자가제면 수타 소바·튀김.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e71547915555:0x1b4ad8e85826e260?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-sobamichi', cat: 'soba', catLabel: '소바', name: 'Sobamichi', rating: 4.5, reviews: '1.5K', reviewNum: 1500, area: '난바센니치마에', addr: '15-22 Nanbasennichimae', hours: '11:00~14:30, 17:00~23:30 (주말 브레이크 없음)', note: '주말 브레이크타임 없이 편하게 방문 가능.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7787ad3428b:0x6aa805e7fc368594?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-naniwa', cat: 'soba', catLabel: '소바', name: '소혼케 나니와 소바 신사이바시본점', rating: 4.1, reviews: '1.2K', reviewNum: 1200, area: '신사이바시스지', addr: 'Shinsaibashisuji 1 Chome-4-32', hours: '11:00~22:30', note: '한국어 설명, 정갈한 세트.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e716d787f0fd:0x3da2ccac0f980e64?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+
+      // 오코노미야끼
+      { id: 'f-oko', cat: 'okonomiyaki', catLabel: '오코노미야끼', name: 'OKO - Fun Okonomiyaki Bar', rating: 4.8, reviews: '2.9K', reviewNum: 2900, area: '도톤보리', addr: 'Dotonbori 2 Chome-4-13', hours: '18:00~23:00', note: '도톤보리 인기 오코노미야끼 바.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7edaea16e25:0xf84a6a950a120ac1?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-sakabao', cat: 'okonomiyaki', catLabel: '오코노미야끼', name: '오코노미야끼 사카바O 난바점', rating: 4.7, reviews: '1.4K', reviewNum: 1400, area: '난바·도톤보리', addr: 'Namba 1 Chome-7-15 B1F', hours: '11:30~15:00, 17:00~23:00', note: '한글 메뉴, 믹스·해산물 야키소바 추천. (1일차 도톤보리/난바 저녁 동선 추천)', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e758fc02628f:0x340f05c1566051f0?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: 'Day 1 저녁' },
+      { id: 'f-sanpei', cat: 'okonomiyaki', catLabel: '오코노미야끼', name: '호젠지 산페이', rating: 4.6, reviews: '1.7K', reviewNum: 1700, area: '도톤보리', addr: 'Dotonbori 1 Chome-7-9 1F', hours: '월·수~금 17~23시, 주말 11:30~15:30·17~23시 (화 휴무)', note: '소스 추가 자유, 친절.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e71495b45fc5:0x29fe312c1c6192f?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+
+      // 다꼬야끼
+      { id: 'f-takolab', cat: 'takoyaki', catLabel: '다꼬야끼', name: '직접 구워 먹는 TAKOYAKI LAB', rating: 4.8, reviews: '1.6K', reviewNum: 1600, area: '신사이바시', addr: 'Nishishinsaibashi 2 Chome-3-16 4F', hours: '12:00~24:00', note: '한국어 메뉴, 아이와 함께 체험형 추천.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e78501ada3b1:0x2af7cc997c6d1d7c?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-wanaka', cat: 'takoyaki', catLabel: '다꼬야끼', name: '타코야키 와나카 도톤보리', rating: 4.2, reviews: '1.8K', reviewNum: 1800, area: '도톤보리', addr: 'Dotonbori 1 Chome-6-7', hours: '평일 11~21시, 주말 10:30~21시', note: '문어가 크고 부드러움. (1일차 도톤보리 간식 추천)', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e711eaa2afcd:0x1d9243487810b0d3?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: 'Day 1 간식' },
+      { id: 'f-juhachiban', cat: 'takoyaki', catLabel: '다꼬야끼', name: '타코야키 쥬하치방 도톤보리점', rating: 4.1, reviews: '2.2K', reviewNum: 2200, area: '도톤보리', addr: 'Dotonbori 1 Chome-8-26', hours: '11:00~22:00', note: '도톤보리 중심 인기 타코야키.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e71493c00001:0xcc6a0e2206c0cb6d?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+
+      // 꼬치 / 쿠시카츠
+      { id: 'f-shirotaya-nankai', cat: 'kushikatsu', catLabel: '꼬치', name: '쿠시카츠 시로타야 남해대로점', rating: 4.7, reviews: '1.4K', reviewNum: 1400, area: '난바', addr: 'Namba 3 Chome-1-23', hours: '12~16시, 17~23시', note: '대표 세트·가성비.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e71afa2320e7:0x5bd393ce82ac902?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-shirotaya-main', cat: 'kushikatsu', catLabel: '꼬치', name: '꼬치카츠 시로타야 본점', rating: 4.5, reviews: '2.3K', reviewNum: 2300, area: '도톤보리', addr: 'Dotonbori 1 Chome-7-21 3F', hours: '12~16시, 17~23시', note: '도톤보리 접근성 좋은 본점.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e71491828fab:0xa3b5c29e66833b56?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-ittoku', cat: 'kushikatsu', catLabel: '꼬치', name: '신세카이 쿠시카츠 잇토쿠 도톤보리 본점', rating: 4.4, reviews: '9.4K', reviewNum: 9400, area: '도톤보리', addr: 'Dotonbori 1 Chome-6-4', hours: '11:00~01:00', note: '늦은 시간 방문 가능.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7eba48e5681:0x674a5a658fdc4fd3?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+
+      // 야키니쿠
+      { id: 'f-rikimaru', cat: 'yakiniku', catLabel: '야키니쿠', name: '야키니쿠 리키마루 센니치마에점', rating: 4.9, reviews: '21.0K', reviewNum: 21000, area: '센니치마에·난바', addr: 'Sennichimae 2 Chome-9-17 2F', hours: '화~일 11:30~01:00, 월 16:00~01:00', note: '무한리필(타베호다이) 끝판왕, 깔끔·친절. (가족 저녁 강추!)', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e76b24c00001:0x5c0f736e0101d6b0?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: 'Day 1 가족 저녁' },
+      { id: 'f-rokunomiya', cat: 'yakiniku', catLabel: '야키니쿠', name: 'Rokunomiya 난바 도톤보리', rating: 4.9, reviews: '6.2K', reviewNum: 6200, area: '소우에몬초·도톤보리', addr: 'Souemoncho 3-16 2F', hours: '16:00~01:00', note: '저녁~심야 운영 야키니쿠.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e700336fb677:0xa9c23a03515de9e8?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-daibokujou', cat: 'yakiniku', catLabel: '야키니쿠', name: 'Daibokujou Dotonbori', rating: 4.8, reviews: '7.6K', reviewNum: 7600, area: '도톤보리', addr: 'Dotonbori 1 Chome-6-15 5F', hours: '11:00~24:00', note: '점심부터 늦은 밤까지 이용 가능.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7364157729d:0x620076761144bf28?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-kokokara', cat: 'yakiniku', catLabel: '야키니쿠', name: '야키니쿠 코코카라 난바점', rating: 4.7, reviews: '4.2K', reviewNum: 4200, area: '난바나카', addr: 'Nanbanaka 2 Chome-9-2', hours: '평일 11:30~15·17~23시, 주말 11:30~23시', note: '난바나카 인기 야키니쿠.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7002bae1f2f:0x26e74dfdde923e2b?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+
+      // 스시
+      { id: 'f-sushimaster', cat: 'sushi', catLabel: '스시', name: '스시 마스터 난바 도톤보리', rating: 5.0, reviews: '880', reviewNum: 880, area: '난바·도톤보리', addr: 'Namba 1 Chome-6-21 2F', hours: '12:00~19:30', note: '평점 5.0 인기 스시.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7fede59d79b:0x6e5ec713ff0ad349?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-tofuji', cat: 'sushi', catLabel: '스시', name: '우라난바 스시 토후지', rating: 4.8, reviews: '4.0K', reviewNum: 4000, area: '우라난바·센니치마에', addr: 'Sennichimae 2 Chome-5-7 2F', hours: '평일 17~23:30, 주말 12~15·16~23:30', note: 'QR 주문, 테이블석 보유.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e77f98c76155:0xebf52ead7ccbedfb?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-kaminari', cat: 'sushi', catLabel: '스시', name: '카미나리 스시', rating: 4.5, reviews: '1.9K', reviewNum: 1900, area: '센니치마에', addr: 'Sennichimae 1 Chome-9-20', hours: '11:00~23:00', note: '한국어 메뉴, 두툼한 네타·가성비.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e714d25658e7:0x405e46d7482ffdea?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+
+      // 카페
+      { id: 'f-cafela', cat: 'cafe', catLabel: '카페', name: 'Cafe LA', rating: 4.8, reviews: '1.2K', reviewNum: 1200, area: '신사이바시', addr: 'Nishishinsaibashi 2 Chome-3-7 B1F', hours: '일~목 8~22시, 금·토 8~23시', note: '신사이바시 근처.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7e36c8c736d:0x8bf3991e2fa50c7c?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' },
+      { id: 'f-bluebottle', cat: 'cafe', catLabel: '카페', name: '블루보틀커피 우메다차야마치카페', rating: 4.4, reviews: '1.3K', reviewNum: 1300, area: '우메다 차야마치', addr: 'Kita Ward, Chayamachi 15-22', hours: '08:00~21:00', note: '2일차 우메다 휴식 코스로 추천.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e7518856d7ab:0x3eb029cfa7b91696?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: 'Day 2 우메다' },
+      { id: 'f-glitch', cat: 'cafe', catLabel: '카페', name: 'GLITCH COFFEE OSAKA', rating: 4.4, reviews: '1.2K', reviewNum: 1200, area: '나카노시마', addr: 'Nakanoshima 3 Chome-2-4 1F', hours: '평일 8~19시, 주말 9~19시', note: '스페셜티 드립.', url: 'https://www.google.com/maps/place//data=!4m2!3m1!1s0x6000e78bd885cc2d:0x5e7647f26e6d6e9c?entry=gemini&utm_source=gemini&utm_campaign=gem-default', inRoute: '' }
+    ];
+
+    const STOP_MEAL_SLOTS = {
+      'd1-glico': ['f-sakabao', 'f-wanaka', 'f-rikimaru'],
+      'd1-hotel-return': ['f-imanara'],
+      'd2-kiddyland': ['f-bluebottle'],
+      'd4-takashimaya': ['f-motomura'],
+      'd4-bic': ['f-imanara']
+    };
 
     const TRANSFER_LEGS = {
       // Day 1 (1/27 수, 난바·신사이바시)
@@ -2208,22 +2476,22 @@
     const NEARBY_SHOPPING = {
       // Day 1 (난바 · 신사이바시 · 도톤보리)
       'd1-kix': ['KIX T1 면세점', '포켓몬 스토어(KIX)', '로이즈·과자 기념품', '로손/패밀리마트'],
-      'd1-hotel': ['돈키호테 도톤보리점', '빅카메라 난바점', '다이코쿠 드럭스토어', '세리아/다이소'],
-      'd1-kuromon': ['빅카메라 난바점', '에디온 난바본점', '다이코쿠 드럭스토어', 'GU·다이소(난바)'],
+      'd1-hotel': ['돈키호테 도톤보리점', '빅카메라 난바점', '칼디 난바시티(11시~)', '다이코쿠 드럭스토어'],
+      'd1-kuromon': ['빅카메라 난바점', '칼디 난바시티(11시~)', '에디온 난바본점', '다이코쿠 드럭스토어'],
       'd1-parco': ['유니클로 신사이바시', 'GU 신사이바시', '로프트(Loft)', '무인양품(MUJI)'],
-      'd1-pokemon-dx': ['다이마루 지하 식품관', '유니클로 신사이바시', '프랑프랑(Francfranc)', 'ABC마트'],
+      'd1-pokemon-dx': ['다이마루 지하 식품관', '유니클로 신사이바시', 'GU 신사이바시', 'ABC마트'],
       'd1-glico': ['돈키호테 도톤보리점', '마츠모토키요시', '선드럭 도톤보리', 'ABC마트'],
-      'd1-hotel-return': ['돈키호테 도톤보리점', '다이코쿠 드럭스토어', '빅카메라 난바점', '편의점(야식·간식)'],
+      'd1-hotel-return': ['돈키호테 도톤보리점', '칼디 난바시티(11시~)', '다이코쿠 드럭스토어', '편의점(야식·간식)'],
 
       // Day 2 (우메다)
       'd2-hotel-start': ['난바 지하상가(난바워크)', '다카시마야 지하 식품관', '편의점'],
-      'd2-nakazaki': ['로프트(Loft) 우메다', '빈티지·소품 편집숍', '한큐 백화점'],
+      'd2-nakazaki': ['우메다 로프트(한신 6F)', '빈티지·소품 편집숍', '한큐 백화점'],
       'd2-kiddyland': ['한큐 백화점 지하 식품관', '유니클로 우메다', '무인양품(MUJI)', '다이소(한큐삼번가)'],
       'd2-hepfive': ['HEP FIVE 패션·잡화', 'ABC마트 우메다', '돈키호테 우메다본점', 'GU 우메다'],
-      'd2-magical-chiikawa': ['HEP FIVE 캐릭터숍', '돈키호테 우메다본점', '로프트(Loft) 우메다', 'ABC마트'],
-      'd2-pokemon': ['LUCUA 쇼핑몰', '한신 백화점 지하 식품관', '프랑프랑(Francfranc)', '유니클로'],
+      'd2-magical-chiikawa': ['HEP FIVE 캐릭터숍', '우메다 로프트(한신 6F)', '돈키호테 우메다본점', 'ABC마트'],
+      'd2-pokemon': ['LUCUA 쇼핑몰', '우메다 로프트(한신 6F)', '한신 백화점 지하 식품관', '유니클로'],
       'd2-sky': ['그랜드 프론트 오사카', '무인양품(MUJI)', '요도바시 카메라'],
-      'd2-kitte': ['KITTE 특산품·기념품', '한신 백화점 지하 식품관', '다이마루 우메다', '마츠모토키요시'],
+      'd2-kitte': ['KITTE 특산품·기념품', '우메다 로프트(한신 6F)', '한신 백화점 지하 식품관', '다이마루 우메다'],
       'd2-hotel-return': ['돈키호테 도톤보리점', '다이코쿠 드럭스토어', '편의점'],
 
       // Day 3 (교토 당일치기)
@@ -2242,8 +2510,22 @@
       'lib-kaiyukan': ['덴포잔 마켓플레이스', '레고랜드 숍', '오사카 기념품점'],
       'lib-tempozan': ['덴포잔 마켓플레이스', '편의점·디저트숍', '기념품 거리'],
       'lib-castle': ['조 테라스 오사카', '오사카 성 기념품숍', '로손'],
+      'lib-umeda-loft': ['한신 백화점 지하 식품관', 'KITTE 오사카', 'LUCUA 쇼핑몰', '다이마루 우메다'],
+      'lib-kaldi': ['오사카 다카시마야 지하 식품관', '유니클로 난바시티', '무인양품(MUJI)', '빅카메라 난바점'],
       'lib-usj': ['유니버설 시티워크', '마츠모토키요시(시티워크)', 'GAP·캐릭터 숍']
     };
+
+    function getShoppingTip(stop) {
+      const shops = getNearbyShopping(stop);
+      const tips = [];
+      if (shops.some((x) => x.includes('칼디')) || (stop.name || '').includes('칼디')) {
+        tips.push('☕ 칼디 난바시티(1F, 11:00~): 멜론빵·퀸아망 스프레드·모카 드립백·카레/마파두부 소스 (5,400엔 이상 B2F 면세/카드 환급)');
+      }
+      if (shops.some((x) => x.includes('우메다 로프트')) || (stop.name || '').includes('우메다 로프트')) {
+        tips.push('✏️ 우메다 로프트(한신 6F, 10:00~20:00): 일본 문구·볼펜·스티커·캐릭터 소품 (면세 대기 약 30분 유의)');
+      }
+      return tips;
+    }
 
     function getNearbyShopping(stop) {
       if (Array.isArray(stop.shopping) && stop.shopping.length) return stop.shopping;
@@ -2290,6 +2572,8 @@
     let lastDeleted = null;
     let toastTimer = null;
     let dragSourceIndex = null;
+    let activeView = 'itinerary'; // 'itinerary' | 'food'
+    let activeFoodCat = 'all';
 
     // Map Zoom / Pan state
     let mapScale = 1;
@@ -2404,9 +2688,9 @@
 
     function renderDayTabs() {
       const container = document.getElementById('dayTabs');
-      container.innerHTML = Object.values(DAY_META).map((meta) => {
+      const dayBtns = Object.values(DAY_META).map((meta) => {
         const count = (state.days[meta.id] || []).length;
-        const active = meta.id === state.activeDay ? 'active' : '';
+        const active = activeView === 'itinerary' && meta.id === state.activeDay ? 'active' : '';
         return `
           <button type="button" class="day-tab ${active}" data-day="${meta.id}">
             <span>${escHtml(meta.label)}</span>
@@ -2415,18 +2699,96 @@
           </button>
         `;
       }).join('');
+      const foodActive = activeView === 'food' ? 'active' : '';
+      container.innerHTML = dayBtns + `
+        <button type="button" class="day-tab food-tab ${foodActive}" data-view="food">
+          <span>🍽️ 맛집</span>
+          <span class="day-sub">평점순</span>
+          <span class="count-badge">${RESTAURANTS.length}</span>
+        </button>
+      `;
 
       container.querySelectorAll('.day-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
+          if (btn.dataset.view === 'food') {
+            activeView = 'food';
+            renderAll();
+            return;
+          }
           const day = btn.dataset.day;
-          if (day === state.activeDay) return;
-          state.activeDay = day;
-          selectedStopId = (state.days[day][0] && state.days[day][0].id) || null;
-          saveState();
-          resetMapZoom();
+          const switchedView = activeView !== 'itinerary';
+          activeView = 'itinerary';
+          if (day !== state.activeDay) {
+            state.activeDay = day;
+            selectedStopId = (state.days[day][0] && state.days[day][0].id) || null;
+            saveState();
+            resetMapZoom();
+          } else if (!switchedView) {
+            return;
+          }
           renderAll();
         });
       });
+    }
+
+    function renderFoodView() {
+      const ws = document.querySelector('.workspace');
+      const exportBar = document.querySelector('.export-bar');
+      const fv = document.getElementById('foodView');
+      if (activeView === 'food') {
+        if (ws) ws.hidden = true;
+        if (exportBar) exportBar.style.display = 'none';
+        fv.hidden = false;
+      } else {
+        if (ws) ws.hidden = false;
+        if (exportBar) exportBar.style.display = '';
+        fv.hidden = true;
+        return;
+      }
+
+      const filtersEl = document.getElementById('foodFilters');
+      filtersEl.innerHTML = FOOD_CATEGORIES.map((c) => {
+        const cnt = c.id === 'all' ? RESTAURANTS.length : RESTAURANTS.filter((r) => r.cat === c.id).length;
+        const active = c.id === activeFoodCat ? 'active' : '';
+        return `<button type="button" class="food-chip ${active}" data-fcat="${c.id}">${escHtml(c.label)} (${cnt})</button>`;
+      }).join('');
+      filtersEl.querySelectorAll('.food-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeFoodCat = chip.dataset.fcat;
+          renderFoodView();
+        });
+      });
+
+      const list = (activeFoodCat === 'all' ? RESTAURANTS : RESTAURANTS.filter((r) => r.cat === activeFoodCat))
+        .slice()
+        .sort((a, b) => (b.rating - a.rating) || (b.reviewNum - a.reviewNum));
+
+      document.getElementById('foodCountBadge').textContent = `${FOOD_CATEGORIES.find((c) => c.id === activeFoodCat)?.label || '전체'} ${list.length}곳`;
+
+      document.getElementById('foodGrid').innerHTML = list.map((r) => `
+        <article class="food-card ${r.inRoute ? 'in-route' : ''}">
+          <div>
+            <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;margin-bottom:5px;">
+              <div class="food-card-title">${escHtml(r.name)}</div>
+              <span class="badge badge-rating" style="flex-shrink:0;">★ ${r.rating.toFixed(1)}/5</span>
+            </div>
+            <div class="badges-row" style="margin-top:0;margin-bottom:7px;">
+              <span class="badge badge-food-cat">${escHtml(r.catLabel)}</span>
+              <span class="badge badge-kid-mild">리뷰 ${escHtml(r.reviews)}</span>
+              ${r.inRoute ? `<span class="badge badge-in-route">✓ 일정 포함 · ${escHtml(r.inRoute)}</span>` : ''}
+            </div>
+            <div class="food-card-meta">
+              <span>📍 ${escHtml(r.area)} (${escHtml(r.addr)})</span>
+              <span>🕒 ${escHtml(r.hours)}</span>
+              <span style="margin-top:3px;color:var(--navy);line-height:1.4;">${escHtml(r.note)}</span>
+            </div>
+          </div>
+          <div class="food-card-foot">
+            <span style="color:var(--muted);">구글지도 평점 검증</span>
+            <a class="text-link" href="${escHtml(r.url)}" target="_blank" rel="noopener noreferrer">구글 지도 열기 ↗</a>
+          </div>
+        </article>
+      `).join('');
     }
 
     function renderModeSwitch() {
@@ -2549,6 +2911,7 @@
             ${shops.map((sh) => `<span class="shop-chip">${escHtml(sh)}</span>`).join('')}
           </div>`;
         })()}
+        ${getShoppingTip(s).map((t) => `<div style="font-size:11px;color:#5C4E3E;background:#FCF6EC;border:1px solid #EBDAC0;border-radius:8px;padding:5px 8px;line-height:1.4;">${escHtml(t)}</div>`).join('')}
         ${(s.pros || s.cons) ? `
           <div class="spotlight-grid">
             <div class="pros-cons-box pros"><strong>👍 장점</strong>${escHtml(s.pros || '기록 없음')}</div>
@@ -2644,9 +3007,23 @@
                       ${shops.map((sh) => `<span class="shop-chip">${escHtml(sh)}</span>`).join('')}
                     </div>`;
                   })()}
+                  ${(() => {
+                    const slotIds = STOP_MEAL_SLOTS[s.id];
+                    if (!slotIds || !slotIds.length) return '';
+                    const items = slotIds.map((fid) => RESTAURANTS.find((r) => r.id === fid)).filter(Boolean);
+                    if (!items.length) return '';
+                    return `<div class="meal-slot-box" aria-label="동선 맛집 추천">
+                      <div class="meal-slot-head">🍽️ 맛집 추천 (선택 식사 슬롯)</div>
+                      ${items.map((r) => `<div class="meal-slot-row">
+                        <span><strong>${escHtml(r.name)}</strong> · ★${r.rating.toFixed(1)} (${escHtml(r.reviews)})</span>
+                        <a class="text-link" href="${escHtml(r.url)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;">지도 ↗</a>
+                      </div>`).join('')}
+                    </div>`;
+                  })()}
                   ${isSelected ? `
                     <div class="stop-details">
                       ${s.note ? `<div class="detail-note">${escHtml(s.note)}</div>` : ''}
+                      ${getShoppingTip(s).map((t) => `<div style="font-size:11px;color:#5C4E3E;background:#FCF6EC;border:1px solid #EBDAC0;border-radius:8px;padding:5px 8px;line-height:1.4;">${escHtml(t)}</div>`).join('')}
                       ${(s.pros || s.cons) ? `
                         <div class="spotlight-grid">
                           <div class="pros-cons-box pros"><strong>👍 장점</strong>${escHtml(s.pros || '기록 없음')}</div>
@@ -2943,9 +3320,12 @@
     function renderAll() {
       renderDayTabs();
       renderModeSwitch();
-      renderMap();
-      renderSpotlight();
-      renderItinerary();
+      renderFoodView();
+      if (activeView === 'itinerary') {
+        renderMap();
+        renderSpotlight();
+        renderItinerary();
+      }
     }
 
     function bindEvents() {
